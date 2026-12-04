@@ -4,18 +4,17 @@
 Retail sales data contains customer, product, territory and order information. The objective is to identify sales patterns by weekday, calendar quarter, geography and customer commute distance to support business performance analysis.
 
 ## Dataset
-The supplied Excel workbook contains a Sales sheet with 60,398 data rows (excluding the header) and 22 columns. Relevant fields include OrderDate, SalesAmount, SalesTerritoryCountry, CommuteDistance, ProductCategory and ProductSubcategory. Customer names and email addresses are not needed for the dashboard; remove these before publishing data publicly.
+The project uses an existing AdventureWorks SQL database as its data source, connected directly to Power BI Desktop. A supplied Excel reference workbook contains a Sales sheet with 60,398 data rows (excluding the header) and 22 columns. Relevant fields include OrderDate, SalesAmount, SalesTerritoryCountry, CommuteDistance, ProductCategory and ProductSubcategory. Customer names and email addresses are not needed for the dashboard; remove these before publishing data publicly.
 
 ## Technology Stack
-- SQL database / SQL Server: relational data storage and analytical querying (reported project workflow).
-- SQL: aggregation, grouping and date-based sales analysis.
-- Microsoft Power BI Desktop: report creation and data visualization.
-- Excel: supplied source dataset.
+- SQL database: existing AdventureWorks relational data source.
+- Microsoft Power BI Desktop: database connectivity, report creation and data visualization.
+- Excel: supporting reference workbook, not the dashboard connection source.
 
 ## End-to-End Workflow
-Excel sales dataset → SQL database import → data preparation and analytical queries → Power BI data connection → sales aggregation → interactive visualizations → report export.
+Existing AdventureWorks SQL database → Power BI Desktop database connection → select relevant sales data → prepare report visuals → analyze sales patterns → export report.
 
-The SQL database step is described by the project author. The supplied files establish the Excel dataset and Power BI report, but do not include the original SQL scripts or independently establish the database connection settings.
+The database connection workflow is confirmed by the project author. The exact server, database schema and connection mode (Import or DirectQuery) have not been independently verified.
 
 ## Dashboard Visualizations
 | Visual | Business question |
@@ -33,7 +32,7 @@ The SQL database step is described by the project author. The supplied files est
 - Figures are rounded and use the currency formatting shown in the report; underlying currency conversion is not verified.
 
 ## Example SQL Analysis (SQL Server)
-The following queries are reproducible examples based on the supplied workbook column names, not recovered original scripts. Import the Sales sheet into dbo.Sales and set OrderDate to a date-compatible type and SalesAmount to a numeric type.
+The following optional SQL validation examples illustrate the business questions using reference workbook column names. They are not original project scripts and are not required to build the Power BI report. Adapt dbo.Sales and field names to the existing database schema.
 
 ```sql
 SELECT DATENAME(weekday, OrderDate) AS DayOfWeek,
@@ -60,12 +59,11 @@ ORDER BY TotalSales DESC;
 ```
 
 ## How to Reproduce
-1. Import a privacy-reviewed copy of the Sales worksheet into SQL Server.
-2. Validate dates, numeric sales values and missing categories.
-3. Run the example queries to check aggregate results.
-4. In Power BI Desktop, select Get Data → SQL Server and connect to the database.
-5. Build the four report visuals using sales amounts and the corresponding category fields.
-6. Compare the results against the exported report.
+1. Open Power BI Desktop and select Get Data → SQL Server (for a SQL Server source).
+2. Connect to the existing AdventureWorks database using authorized credentials.
+3. Select the relevant sales tables or views in Navigator and load them into the report using the appropriate connection mode.
+4. Build the four report visuals using sales amounts and corresponding category fields.
+5. Compare the results against the exported report. No Excel-to-SQL import is required.
 
 ## Project Files
 Original PBIX and PDF report are available locally; binary upload is pending. Review the PBIX for embedded personal data before publishing it. The raw workbook is not published because it contains customer names and email addresses.
